@@ -1,0 +1,449 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Shoot the breeze</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 상단 바 → 노란 히어로 카드 → 프로그램 카드 → 진행 단계 → 운영 조건 → 강사 → 문의 */
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --fg: #111111;
+  --muted: #5d6169;
+  --line: #e7e8ec;
+  --yellow: #ffc93c;
+  --yellow-soft: #fff4d1;
+  --red: #d7261e;
+  --shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
+h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(32px, 6vw, 56px); letter-spacing: -0.02em; }
+h2 { font-size: clamp(24px, 3.6vw, 34px); letter-spacing: -0.01em; }
+h3 { font-size: 19px; }
+p { margin: 0; }
+a { color: inherit; }
+.eyebrow { font-size: 14px; font-weight: 700; color: var(--red); }
+.muted { color: var(--muted); }
+section { padding-block: 56px; }
+.section-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+
+/* 상단 바 */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.mark {
+  position: relative; width: 46px; height: 34px; background: var(--yellow);
+  border-radius: 14px; display: grid; place-items: center; flex-shrink: 0;
+}
+.mark::after {
+  content: ""; position: absolute; left: 12px; bottom: -10px; width: 0; height: 0;
+  border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--yellow);
+}
+.wordmark { font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 700; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-links a {
+  text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px;
+}
+.nav-links a:hover { background: var(--card); }
+
+/* 히어로 */
+.hero {
+  background: #fff3cc; border-radius: 32px; padding: clamp(32px, 6vw, 64px);
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
+  margin-top: 16px;
+}
+.hero-copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.hero-copy .lead { font-size: 18px; color: #2a2a2a; max-width: 34em; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btn {
+  display: inline-block; padding: 14px 24px; border-radius: 999px; font: inherit; font-weight: 700;
+  text-decoration: none; background: var(--fg); color: #ffffff; border: 0; cursor: pointer;
+}
+.btn.light { background: #ffffff; color: var(--fg); }
+.btn:focus-visible, .nav-links a:focus-visible, .copy-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.hero-card {
+  background: #ffffff; border-radius: 24px; padding: 28px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 16px; min-width: 0;
+}
+.hero-card .big { font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 700; line-height: 1.25; }
+.hero-card .small { font-size: 14px; color: var(--muted); }
+.bubble { width: 60px; height: 50px; }
+
+/* 카드 공통 */
+.card {
+  background: var(--card); border-radius: 24px; padding: 26px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.card .tag {
+  align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--fg);
+  background: var(--yellow-soft); padding: 4px 10px; border-radius: 999px;
+}
+.card p { color: var(--muted); font-size: 15px; }
+.card ul { margin: 6px 0 0; padding-left: 18px; color: #2a2a2a; font-size: 15px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+/* 시사 영어 기사 팝업 */
+.card.news { position: relative; }
+.card.news:hover, .card.news:focus-visible { z-index: 20; }
+.news-pop {
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% - 8px); z-index: 20;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+  box-shadow: 0 16px 36px rgba(17, 17, 17, 0.14); flex-direction: column; gap: 8px;
+}
+.card.news:hover .news-pop, .card.news:focus-within .news-pop, .card.news.open .news-pop { display: flex; }
+.news-hint { font-size: 13px; color: var(--muted); }
+.news-pop a {
+  display: block; text-decoration: none; font-size: 15px; font-weight: 700; padding: 10px 12px;
+  border-radius: 12px; background: var(--yellow-soft);
+}
+.news-pop a:hover, .news-pop a:focus-visible { background: var(--yellow); outline: none; }
+
+/* 진행 단계 */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.step { background: var(--card); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.step .no {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--yellow);
+  display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 15px;
+}
+.step p { color: var(--muted); font-size: 15px; }
+
+/* 운영 조건 */
+.table-wrap { overflow-x: auto; background: var(--card); border-radius: 24px; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+th, td { text-align: left; padding: 18px 24px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+th { width: 28%; font-weight: 700; color: var(--fg); }
+td { color: #2a2a2a; }
+
+/* 강사 */
+.instructor { background: var(--card); border-radius: 24px; padding: 28px; box-shadow: var(--shadow); display: grid; grid-template-columns: 110px 1fr; gap: 24px; align-items: center; }
+.avatar {
+  width: 110px; height: 110px; border-radius: 50%; background: var(--yellow-soft);
+  display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-size: 38px; font-weight: 700;
+}
+.instructor-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.instructor-copy p { color: #2a2a2a; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--bg); }
+
+/* 문의 */
+.contact {
+  background: var(--fg); color: #ffffff; border-radius: 32px; padding: clamp(28px, 5vw, 48px);
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+}
+.contact p { color: #d9d9d9; }
+.contact-info { background: #1f2024; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.contact-row { display: flex; flex-direction: column; gap: 2px; }
+.contact-row .k { font-size: 13px; color: var(--yellow); font-weight: 700; }
+.contact-row .v { font-size: 16px; word-break: break-all; }
+.copy-btn {
+  align-self: flex-start; font: inherit; font-size: 14px; font-weight: 700; padding: 10px 18px;
+  border-radius: 999px; border: 0; background: var(--yellow); color: #000000; cursor: pointer;
+}
+.copy-note { font-size: 13px; color: #d9d9d9; min-height: 1.4em; }
+
+footer { padding-block: 32px; font-size: 13px; color: var(--muted); }
+
+/* 좁은 화면 */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr; }
+  .instructor { grid-template-columns: 1fr; }
+  .nav-links a { padding: 6px 10px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Choi's 홈">
+      <img src="./choi-logo-script.png" alt="shoot the breeze 로고" style="display: block; height: 64px; width: auto">
+
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#programs">교육 프로그램</a>
+      <a href="#process">진행 방식</a>
+      <a href="#terms">운영 조건</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section style="padding-top: 24px">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">CORPORATE ENGLISH</span>
+          <h1 style="font-size: clamp(28px, 5vw, 44px)">회의실 말고,<br>커피 한 잔 앞에서처럼</h1>
+          <p class="lead">업무 영어도 결국 사람 사이의 대화예요. 회의, 발표, 그리고 점심 수다까지 바로 써먹을 말만 골라 익숙해져 봐요.</p>
+          <div class="btns">
+            <a class="btn" href="#contact">수업 문의하기</a>
+            <a class="btn light" href="#programs">수업 엿보기</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="수업 한눈에 보기">
+          <img src="./choi-logo-script.png" alt="shoot the breeze 로고" style="display: block; width: 100%; max-width: 360px; height: auto">
+
+          <p class="small">“수다 떨다, 잡담하다, 편하게 이야기 나누다. 아주 캐주얼하고 친근한 미국식 영어 표현”</p>
+
+        </aside>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="section-head">
+        <span class="eyebrow">PROGRAMS</span>
+        <h2>주문 전에 메뉴판부터 확인해요</h2>
+        <p class="muted">아래 내용은 기본 세트메뉴예요. 입맛에 맞게 바꿔 드려요.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card news" tabindex="0">
+          <span class="tag">리스닝</span>
+          <h3>뉴스</h3>
+          <p>정확한 발음과 문장 구조로 학습하며 리스닝 스킬을 업그레이드합니다.</p>
+          <ul>
+            <li>뉴스 속도에 맞춰 따라 듣고 말하기</li>
+            <li>문장 끊어 읽기와 강세 익히기</li>
+          </ul>
+          <div class="news-pop" role="group" aria-label="뉴스 영상" style="right: auto; width: 340px; max-width: min(340px, 90vw)">
+            <video src="./news-listening.mp4" controls playsinline preload="metadata" style="display: block; width: 100%; border-radius: 12px; background: #000"></video>
+          </div>
+        </article>
+        <article class="card news" tabindex="0">
+          <span class="tag">스피킹</span>
+          <h3>스피치</h3>
+          <p>말하려 하는 부분을 망설임 없이 즉각적으로 말할 수 있도록 학습합니다.</p>
+          <ul>
+            <li>떠오른 생각을 바로 영어로 말하기</li>
+            <li>머뭇거림 없이 이어서 말하기</li>
+          </ul>
+          <div class="news-pop" role="group" aria-label="스피치 연습 영상" style="right: auto; width: 300px; max-width: min(300px, 90vw)">
+            <p class="news-hint">영상을 보고 장면을 영어로 설명해 보세요</p>
+            <video src="./speech-practice.mp4" controls playsinline preload="metadata" style="display: block; width: 100%; max-height: 380px; border-radius: 12px; background: #000"></video>
+          </div>
+        </article>
+        <article class="card news" tabindex="0">
+          <span class="tag">리딩</span>
+          <h3>시사 영어</h3>
+          <p>가장 최근의 뉴스 기사에서 나온 표현, 단어, 뉘앙스를 중점으로 진행해요.</p>
+          <ul>
+            <li>기사에 나온 핵심 표현과 단어 익히기</li>
+            <li>단어가 주는 뉘앙스 파악하기</li>
+          </ul>
+          <div class="news-pop" role="group" aria-label="수업에 쓰는 최신 기사">
+            <p class="news-hint">기사를 누르면 원문으로 이동해요</p>
+            <a href="https://app.notion.com/p/Articles_5-4-c0630e727bec4b399fa283342be7b661" target="_blank" rel="noopener">Articles (Notion)</a>
+            <a href="https://www.bbc.com/news" target="_blank" rel="noopener">BBC News 최신 기사 보기</a>
+            <a href="https://www.reuters.com/world/" target="_blank" rel="noopener">Reuters 세계 뉴스 보기</a>
+            <a href="https://apnews.com/" target="_blank" rel="noopener">AP News 최신 기사 보기</a>
+          </div>
+        </article>
+        <article class="card news" tabindex="0">
+          <span class="tag">일상</span>
+          <h3>일상 대화</h3>
+          <p>무거운 단어나 형식에 얽매이지 않는 캐주얼한 표현으로 진행해요.</p>
+          <ul>
+            <li>슬랭</li>
+            <li>구어체</li>
+          </ul>
+          <div class="news-pop" role="group" aria-label="일상 대화 영상" style="right: auto; width: 300px; max-width: min(300px, 90vw)">
+            <video src="./casual-talk-clip.mp4" controls playsinline preload="metadata" style="display: block; width: 100%; max-height: 380px; border-radius: 12px; background: #000"></video>
+          </div>
+        </article>
+        <article class="card news" tabindex="0">
+          <span class="tag">영상</span>
+          <h3>The Buzz</h3>
+          <p>요즘 제일 이슈가 되고 있는 밈이나 트렌디한 영상으로 뒤처지지 않게 도와드려요.</p>
+          <div class="news-pop" role="group" aria-label="The Buzz 자료" style="right: auto; width: 300px; max-width: min(300px, 90vw)">
+            <video src="./the-buzz-clip.mp4" controls playsinline preload="metadata" style="display: block; width: 100%; max-height: 380px; border-radius: 12px; background: #000; margin-bottom: 8px"></video>
+            <video src="./the-buzz-clip-2.mp4" controls playsinline preload="metadata" style="display: block; width: 100%; max-height: 380px; border-radius: 12px; background: #000"></video>
+          </div>
+          <ul>
+            <li>인스타그램, 유튜브</li>
+            <li>각종 매체</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">발표</span>
+          <h3>발표와 보고</h3>
+          <p>시작 인사부터 질문 받기까지, 발표 흐름대로 연습해요.<br>실제 PT를 진행합니다.</p>
+          <ul>
+            <li>시작과 마무리 문장</li>
+            <li>질문 받을 때 답하는 법</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-head">
+        <span class="eyebrow">PROCESS</span>
+        <h2>레시피대로 따라 하면 말이 나와요</h2>
+        <p class="muted">재료 확인부터 맛 보기까지, 한 단계씩 같이 로스팅해요.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="no">1</span>
+          <h3>현재 수준 확인</h3>
+          <p>지금 수준과 자주 겪는 업무 상황을 먼저 여쭤봐요.</p>
+        </div>
+        <div class="step">
+          <span class="no">2</span>
+          <h3>맞춤 커리큘럼</h3>
+          <p>부서별 업무에 맞춰 수업 내용을 짜드려요.</p>
+        </div>
+        <div class="step">
+          <span class="no">3</span>
+          <h3>실제 자료로 연습</h3>
+          <p>실제 회의 자료나 메일로 소리 내서 연습해요.</p>
+        </div>
+        <div class="step">
+          <span class="no">4</span>
+          <h3>마무리 점검</h3>
+          <p>배운 표현을 정리해 드리고, 다음 단계도 함께 이야기해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms">
+      <div class="section-head">
+        <span class="eyebrow">TERMS</span>
+        <h2>주문 조건은 이렇게 정했어요</h2>
+        <p class="muted">취향은 자유지만, +샷 추가는 옵션이에요.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th scope="row">대상</th><td>전 직원, 또는 원하는 부서</td></tr>
+            <tr><th scope="row">수업 방식</th><td>대면 또는 온라인, 소그룹 중심</td></tr>
+            <tr><th scope="row">기간</th><td>[기간] 중 편한 일정으로 정해요</td></tr>
+            <tr><th scope="row">인원</th><td>[인원] 기준으로 나눠서 진행해요</td></tr>
+            <tr><th scope="row">수업 자료</th><td>기사나 영상을 바탕으로 진행한 자료를 전달 드려요</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <span class="eyebrow">INSTRUCTOR</span>
+        <h2>바리스타를 소개할게요</h2>
+      </div>
+      <div class="instructor">
+        <div class="avatar" aria-hidden="true">C</div>
+        <div class="instructor-copy">
+          <h3>[강사명]</h3>
+          <p>회사에서 영어를 가르치고 있어요. 어려운 문법보다 실제로 쓰는 말을 중심으로 수업해요.</p>
+          <div class="chips">
+            <span class="chip">시사 영어</span>
+            <span class="chip">비즈니스 메일</span>
+            <span class="chip">숙어와 표현</span>
+          </div>
+        </div>
+      </div>
+      <div class="instructor" style="margin-top: 16px">
+        <div class="avatar" aria-hidden="true">+</div>
+        <div class="instructor-copy">
+          <h3>[강사명]</h3>
+          <p>[강사 소개를 입력해 주세요.]</p>
+          <div class="chips">
+            <span class="chip">[과목]</span>
+          </div>
+        </div>
+      </div>
+      <div class="instructor" style="margin-top: 16px">
+        <div class="avatar" aria-hidden="true">+</div>
+        <div class="instructor-copy">
+          <h3>[강사명]</h3>
+          <p>[강사 소개를 입력해 주세요.]</p>
+          <div class="chips">
+            <span class="chip">[과목]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <span class="eyebrow" style="color: var(--yellow)">CONTACT</span>
+          <h2 style="color: #ffffff; margin-top: 8px">궁금하면 일단 물어보세요</h2>
+          <p style="margin-top: 12px">회사, 부서명, 원하는 수업, 희망 일정을 알려주시면 답장은 "커피 식기 전에" 드릴게요.</p>
+        </div>
+        <div class="contact-info">
+          <div class="contact-row">
+            <span class="k">사이렌오더</span>
+            <span class="v" id="email">support@shoothebreeze.info</span>
+          </div>
+          <div class="contact-row">
+            <span class="k">직통 주문 번호</span>
+            <a class="v" id="phone" href="tel:01044436159" style="color: inherit; text-decoration: underline; text-underline-offset: 4px">010 . 4443 . 6159</a>
+          </div>
+          <button class="copy-btn" type="button" id="copyBtn">이메일 테이크아웃</button>
+          <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+
+    <section style="padding-top: 24px">
+      <img src="./choi-logo-new.png" alt="shoot the breeze Business English & Communication 로고" style="display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto">
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© Shoot the breeze</div>
+</footer>
+
+<script>
+/* 터치 기기: 카드를 한 번 누르면 기사 목록 열림/닫힘 */
+document.querySelectorAll('.card.news').forEach(function (card) {
+  card.addEventListener('click', function (e) {
+    if (e.target.closest('a, video, .news-pop')) return;
+    card.classList.toggle('open');
+  });
+});
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("copyBtn");
+  var note = document.getElementById("copyNote");
+  var email = document.getElementById("email");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var text = email.textContent.trim();
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        note.textContent = "이메일 주소를 복사했어요.";
+      }, function () {
+        note.textContent = "복사가 안 됐어요. 주소를 직접 드래그해서 복사해 주세요.";
+      });
+    } catch (e) {
+      note.textContent = "복사가 안 됐어요. 주소를 직접 드래그해서 복사해 주세요.";
+    }
+  });
+})();
+</script>
+
+</body></html>
